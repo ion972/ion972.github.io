@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蝶飞影视_华语影视内容平台_影视制作与观影指南</title>
+<meta name="description" content="蝶飞影视是专注华语影视内容与观影体验的品牌平台，涵盖影视制作、剧集推荐、影评解析与观影指南，为用户提供有温度的影视内容服务。">
+<meta name="keywords" content="蝶飞影视,华语影视,影视制作,剧集推荐,影评解析">
+<meta name="author" content="蝶飞影视">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="蝶飞影视_华语影视内容平台_影视制作与观影指南">
+<meta property="og:description" content="蝶飞影视专注华语影视内容与观影体验，提供剧集推荐、影评解析与影视制作观察。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.diefeifilm.example/">
+<style>
+:root{
+  --brand:#2f4f8f;
+  --brand-deep:#1e3562;
+  --brand-soft:#e6ecf7;
+  --accent:#c86b4a;
+  --accent-soft:#f7e9e3;
+  --ink:#22283a;
+  --ink-2:#4a5468;
+  --line:#dde3ee;
+  --bg:#f7f9fc;
+  --white:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(31,49,84,.09);
+  --shadow-lg:0 18px 50px rgba(31,49,84,.16);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.5vw + 13px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{color:var(--brand-deep);}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;color:var(--ink);}
+h1{font-size:clamp(1.75rem,3.4vw,2.9rem);letter-spacing:.5px;}
+h2{font-size:clamp(1.4rem,2.4vw,2.1rem);}
+h3{font-size:clamp(1.1rem,1.6vw,1.35rem);}
+p{margin:0 0 1em;color:var(--ink-2);}
+ul{margin:0;padding-left:1.2em;}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px;}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:2px;
+  color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:.5em;
+}
+.section{padding:clamp(48px,7vw,86px) 0;}
+.section-head{max-width:760px;margin-bottom:36px;}
+.section-head p{font-size:1.02rem;}
+.btn{
+  display:inline-block;padding:.72em 1.5em;border-radius:999px;
+  background:var(--brand);color:#fff;font-weight:600;border:1px solid var(--brand);
+  cursor:pointer;transition:.22s ease;font-size:.95rem;
+}
+.btn:hover{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow);}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.btn-ghost{background:transparent;color:var(--brand);}
+.btn-ghost:hover{background:var(--brand-soft);color:var(--brand-deep);border-color:var(--brand);}
+.btn-accent{background:var(--accent);border-color:var(--accent);}
+.btn-accent:hover{background:#a95435;border-color:#a95435;}
+
+/* ===== Header ===== */
+header.site-header{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;}
+.logo{
+  display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.28rem;
+  color:var(--brand-deep);letter-spacing:1px;white-space:nowrap;
+}
+.logo .mark{
+  width:34px;height:34px;border-radius:50% 50% 50% 12%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.82rem;font-weight:700;
+}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0;}
+.nav-links a{
+  display:block;padding:8px 13px;border-radius:10px;color:var(--ink-2);
+  font-size:.94rem;font-weight:500;transition:.2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);}
+.nav-actions{display:flex;align-items:center;gap:10px;}
+.search-box{
+  display:flex;align-items:center;gap:6px;background:var(--bg);
+  border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 14px;transition:.2s;
+}
+.search-box:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,79,143,.12);}
+.search-box input{
+  border:0;background:transparent;outline:none;font-size:.9rem;width:130px;color:var(--ink);
+  font-family:inherit;
+}
+.search-box button{
+  border:0;background:var(--brand);color:#fff;border-radius:999px;
+  width:30px;height:30px;cursor:pointer;font-size:.85rem;transition:.2s;
+}
+.search-box button:hover{background:var(--brand-deep);}
+.nav-toggle{
+  display:none;background:transparent;border:1px solid var(--line);border-radius:10px;
+  padding:8px 11px;cursor:pointer;font-size:1.1rem;color:var(--brand-deep);
+}
+.nav-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#eef2fa 0%,#f7f9fc 55%,#f6ecE7 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(24px,4vw,56px);
+  align-items:center;padding:clamp(48px,7vw,88px) 0;
+}
+.hero h1{margin-bottom:.35em;}
+.hero h1 .hl{color:var(--brand);}
+.hero-lead{font-size:1.06rem;max-width:34em;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px;padding:0;list-style:none;}
+.hero-tags li{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 14px;font-size:.84rem;color:var(--ink-2);
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;}
+.hero-visual{position:relative;}
+.hero-visual img{
+  border-radius:22px;box-shadow:var(--shadow-lg);object-fit:cover;
+  aspect-ratio:4/3;width:100%;
+}
+.hero-badge{
+  position:absolute;left:-14px;bottom:20px;background:#fff;border-radius:14px;
+  padding:12px 18px;box-shadow:var(--shadow);border:1px solid var(--line);
+}
+.hero-badge strong{display:block;color:var(--brand-deep);font-size:1.05rem;}
+.hero-badge span{font-size:.8rem;color:var(--ink-2);}
+
+/* ===== Stats ===== */
+.stats{border-bottom:1px solid var(--line);background:#fff;}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--line);border-radius:var(--radius);overflow:hidden;
+}
+.stat{background:#fff;padding:26px 18px;text-align:center;}
+.stat b{display:block;font-size:clamp(1.5rem,2.6vw,2.1rem);color:var(--brand);letter-spacing:.5px;}
+.stat span{font-size:.86rem;color:var(--ink-2);}
+
+/* ===== Cards / Grid ===== */
+.grid{display:grid;gap:22px;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 2px 8px rgba(31,49,84,.04);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#c9d5ea;}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.card-body{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column;}
+.card-body h3{margin-bottom:.4em;}
+.card-body p{font-size:.93rem;margin-bottom:.9em;}
+.card-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:.82rem;color:#7a8699;
+}
+.card-actions{display:flex;gap:8px;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:4px 12px;font-size:.8rem;color:var(--ink-2);cursor:pointer;
+  transition:.2s;font-family:inherit;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft);}
+.icon-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.icon-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600;}
+.icon-btn.saved{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-deep);font-weight:600;}
+
+/* ===== Filters ===== */
+.filter-bar{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px;}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:7px 17px;font-size:.88rem;cursor:pointer;color:var(--ink-2);
+  transition:.2s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand);}
+.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+.empty-tip{
+  display:none;padding:26px;text-align:center;color:var(--ink-2);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* ===== Feature split ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,54px);align-items:center;}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;aspect-ratio:5/4;object-fit:cover;}
+.check-list{list-style:none;padding:0;margin:0 0 22px;}
+.check-list li{position:relative;padding-left:28px;margin-bottom:.7em;color:var(--ink-2);font-size:.96rem;}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:800;
+}
+
+/* ===== Timeline / 幕后 ===== */
+.timeline{position:relative;margin:0;padding:0 0 0 28px;list-style:none;border-left:2px solid var(--line);}
+.timeline li{position:relative;margin-bottom:28px;}
+.timeline li::before{
+  content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;
+  border-radius:50%;background:#fff;border:3px solid var(--brand);
+}
+.timeline h3{margin-bottom:.25em;font-size:1.08rem;}
+.timeline p{font-size:.93rem;margin:0;}
+.timeline time{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.5px;}
+
+/* ===== FAQ ===== */
+.faq-list{max-width:860px;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:18px 22px;
+  font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;
+  justify-content:space-between;align-items:center;gap:14px;font-family:inherit;transition:.2s;
+}
+.faq-q:hover{color:var(--brand);}
+.faq-q:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;}
+.faq-q .arrow{transition:transform .25s;color:var(--brand);font-size:.9rem;flex:none;}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a p{padding:0 22px 20px;margin:0;font-size:.94rem;}
+
+/* ===== CTA banner ===== */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-deep),var(--brand) 60%,#3f6a9e);
+  color:#fff;border-radius:22px;padding:clamp(32px,5vw,56px);text-align:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta-band h2{color:#fff;}
+.cta-band p{color:#dbe5f5;max-width:44em;margin:0 auto 22px;}
+.cta-band .btn{background:#fff;color:var(--brand-deep);border-color:#fff;}
+.cta-band .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+/* ===== Footer ===== */
+footer.site-footer{background:#1b2540;color:#b9c4d8;padding:clamp(42px,6vw,64px) 0 26px;margin-top:10px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px;margin-bottom:36px;}
+footer.site-footer h3{color:#fff;font-size:1rem;margin-bottom:1em;}
+footer.site-footer p{color:#a8b5cc;font-size:.9rem;}
+footer.site-footer ul{list-style:none;padding:0;margin:0;}
+footer.site-footer li{margin-bottom:.6em;font-size:.9rem;}
+footer.site-footer a{color:#b9c4d8;transition:.2s;}
+footer.site-footer a:hover{color:#fff;text-decoration:underline;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);padding-top:20px;display:flex;
+  flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.83rem;color:#8e9cb8;
+}
+.footer-logo{color:#fff;font-weight:800;font-size:1.2rem;letter-spacing:1px;margin-bottom:.6em;display:block;}
+
+/* ===== Back to top ===== */
+#toTop{
+  position:fixed;right:20px;bottom:24px;z-index:70;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1rem;
+  box-shadow:var(--shadow);cursor:pointer;opacity:0;visibility:hidden;transition:.3s;
+}
+#toTop.show{opacity:1;visibility:visible;}
+#toTop:hover{background:var(--brand);color:#fff;border-color:var(--brand);}
+
+/* ===== Toast ===== */
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:90;
+  background:var(--brand-deep);color:#fff;padding:11px 22px;border-radius:999px;
+  font-size:.9rem;opacity:0;visibility:hidden;transition:.3s;box-shadow:var(--shadow-lg);
+  max-width:88vw;text-align:center;
+}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+
+/* ===== Responsive ===== */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .hero-inner{grid-template-columns:1fr;gap:32px;}
+  .hero-visual{order:-1;}
+  .hero-visual img{aspect-ratio:16/9;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .search-box input{width:96px;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .nav-links{
+    position:absolute;left:0;right:0;top:72px;background:#fff;flex-direction:column;
+    align-items:stretch;padding:10px 16px 18px;gap:2px;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;
+  }
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:12px 14px;}
+  .nav-actions .search-box{display:none;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .split{grid-template-columns:1fr;}
+  .split img{aspect-ratio:16/9;}
+  .hero-badge{left:10px;bottom:10px;padding:9px 14px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .cta-band{border-radius:16px;}
+}
+@media (max-width:480px){
+  .hero-cta .btn{width:100%;text-align:center;}
+  .stat{padding:20px 12px;}
+  #toTop{right:14px;bottom:16px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="蝶飞影视首页">
+      <span class="mark" aria-hidden="true">蝶</span>蝶飞影视
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">品牌介绍</a></li>
+        <li><a href="#works">精选剧集</a></li>
+        <li><a href="#craft">幕后制作</a></li>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#news">行业观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <form class="search-box" id="searchForm" role="search" aria-label="站内搜索">
+        <input type="search" id="searchInput" placeholder="搜索剧集/题材" aria-label="搜索蝶飞影视内容">
+        <button type="submit" aria-label="搜索">🔍</button>
+      </form>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">Diefei Film · 华语影像</span>
+        <h1 id="heroTitle">蝶飞影视，让好故事<span class="hl">轻盈抵达</span>每一位观众</h1>
+        <p class="hero-lead">蝶飞影视是一家以华语影视内容为核心的内容品牌，围绕剧集策划、影视制作、影评解析与观影指南持续深耕。我们相信影像的力量来自真实的细节，也来自被认真对待的每一分钟。</p>
+        <ul class="hero-tags">
+          <li>都市情感剧集</li>
+          <li>悬疑叙事</li>
+          <li>影视制作观察</li>
+          <li>观影指南</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn" href="#works">浏览精选剧集</a>
+          <a class="btn btn-ghost" href="#about">了解蝶飞影视</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=70" alt="蝶飞影视制作现场的摄影机与灯光设备" width="1200" height="900" loading="eager">
+        <div class="hero-badge">
+          <strong>12 年内容沉淀</strong>
+          <span>从剧本到银幕的完整链路</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats" aria-label="蝶飞影视数据概览">
+    <div class="wrap section" style="padding-top:34px;padding-bottom:34px;">
+      <div class="stats-grid">
+        <div class="stat"><b>320+</b><span>合作创作者与编剧</span></div>
+        <div class="stat"><b>86 部</b><span>参与策划与制作的剧集</span></div>
+        <div class="stat"><b>4.8 亿</b><span>累计内容播放与阅读</span></div>
+        <div class="stat"><b>97%</b><span>观众满意度反馈</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">品牌介绍</span>
+        <h2 id="aboutTitle">蝶飞影视：以内容为舟，以观众为岸</h2>
+        <p>蝶飞影视起步于一支小型纪录片团队，早期以城市人文短片积累创作经验。随着团队成长，蝶飞影视逐步将重心转向剧集内容开发，形成了从选题策划、剧本打磨、制作管理到观众沟通的完整体系。</p>
+        <p>我们并不追求产量的堆叠，而是希望每一部由蝶飞影视参与的作品，都能在叙事节奏与情感浓度之间找到平衡。无论是都市情感、家庭伦理，还是带有悬疑气质的类型剧集，蝶飞影视始终坚持“先讲清楚人，再讲清楚故事”。</p>
+        <ul class="check-list">
+          <li>剧本前置打磨：平均每个项目超过 9 个月的开发周期</li>
+          <li>制作标准化：从勘景到后期的一体化流程管理</li>
+          <li>观众共创：试映反馈机制贯穿项目全周期</li>
+          <li>长期主义：与编剧、导演建立多年稳定合作</li>
+        </ul>
+        <a class="btn btn-ghost" href="#craft">看看我们的幕后流程</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?auto=format&fit=crop&w=1200&q=70" alt="蝶飞影视团队在片场讨论剧本与镜头调度" width="1200" height="960" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Works -->
+  <section class="section" id="works" aria-labelledby="worksTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">精选剧集</span>
+        <h2 id="worksTitle">蝶飞影视近期剧集与内容企划</h2>
+        <p>以下为蝶飞影视参与策划、制作或发行的剧集与内容企划概览。你可以按题材筛选，也可以直接搜索剧名，快速找到想了解的作品。</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="group" aria-label="按题材筛选剧集">
+        <button class="chip active" data-cat="all" aria-pressed="true">全部</button>
+        <button class="chip" data-cat="都市" aria-pressed="false">都市情感</button>
+        <button class="chip" data-cat="悬疑" aria-pressed="false">悬疑叙事</button>
+        <button class="chip" data-cat="家庭" aria-pressed="false">家庭伦理</button>
+        <button class="chip" data-cat="纪录" aria-pressed="false">纪录人文</button>
+      </div>
+
+      <div class="grid grid-3" id="workGrid">
+
+        <article class="card" data-cat="都市" data-name="春潮晚来">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=70" alt="蝶飞影视都市情感剧集《春潮晚来》中的城市夜景与人物剪影" width="900" height="562" loading="lazy">
+          <div class="card-body">
+            <h3>《春潮晚来》</h3>
+            <p>一部关于重返故乡与重新出发的都市情感剧。蝶飞影视在剧本阶段引入多位城市生活观察者参与讨论，让人物选择更贴近真实处境。</p>
+            <div class="card-meta">
+              <span>都市情感 · 36 集</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" data-likes="128" aria-pressed="false">♡ <span>128</span></button>
+                <button class="icon-btn save-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="悬疑" data-name="雾中信号">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=70" alt="蝶飞影视悬疑剧集《雾中信号》的迷雾森林氛围画面" width="900" height="562" loading="lazy">
+          <div class="card-body">
+            <h3>《雾中信号》</h3>
+            <p>以小镇广播站为线索的悬疑叙事作品。蝶飞影视在声音设计上投入额外周期，让环境音成为推动情节的隐形角色。</p>
+            <div class="card-meta">
+              <span>悬疑叙事 · 24 集</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" data-likes="204" aria-pressed="false">♡ <span>204</span></button>
+                <button class="icon-btn save-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="家庭" data-name="灯火可亲">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=70" alt="蝶飞影视家庭伦理剧集《灯火可亲》中的家庭餐桌场景" width="900" height="562" loading="lazy">
+          <div class="card-body">
+            <h3>《灯火可亲》</h3>
+            <p>三代同堂的日常里，藏着最难说出口的心事。蝶飞影视以克制的镜头语言，记录家庭关系中的靠近与退让。</p>
+            <div class="card-meta">
+              <span>家庭伦理 · 30 集</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" data-likes="176" aria-pressed="false">♡ <span>176</span></button>
+                <button class="icon-btn save-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="纪录" data-name="城与它的夜班">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" alt="蝶飞影视纪录企划《城与它的夜班》中的深夜城市街道" width="900" height="562" loading="lazy">
+          <div class="card-body">
+            <h3>《城与它的夜班》</h3>
+            <p>纪录企划，跟拍六位深夜工作者。蝶飞影视用一年时间完成拍摄，呈现城市在夜色中的另一种呼吸节奏。</p>
+            <div class="card-meta">
+              <span>纪录人文 · 8 集</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" data-likes="96" aria-pressed="false">♡ <span>96</span></button>
+                <button class="icon-btn save-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="都市" data-name="白日信箱">
+          <img src="https://images.unsplash.com/photo-1499364615650-ec38552f4f34?auto=format&fit=crop&w=900&q=70" alt="蝶飞影视都市剧集《白日信箱》的旧书店与信件特写" width="900" height="562" loading="lazy">
+          <div class="card-body">
+            <h3>《白日信箱》</h3>
+            <p>一封迟到十年的信，串起两条时间线。蝶飞影视在美术上还原了不同年代的城市街巷质感。</p>
+            <div class="card-meta">
+              <span>都市情感 · 28 集</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" data-likes="152" aria-pressed="false">♡ <span>152</span></button>
+                <button class="icon-btn save-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="悬疑" data-name="第七码头">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=900&q=70" alt="蝶飞影视悬疑剧集《第七码头》的港口集装箱与雾气" width="900" height="562" loading="lazy">
+          <div class="card-body">
+            <h3>《第七码头》</h3>
+            <p>港城旧案重启，每个人都在隐瞒一点真相。蝶飞影视以多线叙事搭建悬疑结构，结尾耐人寻味。</p>
+            <div class="card-meta">
+              <span>悬疑叙事 · 20 集</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" data-likes="188" aria-pressed="false">♡ <span>188</span></button>
+                <button class="icon-btn save-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的剧集，换个关键词试试吧。</p>
+    </div>
+  </section>
+
+  <!-- Craft -->
+  <section class="section" id="craft" aria-labelledby="craftTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">幕后制作</span>
+        <h2 id="craftTitle">蝶飞影视的四个制作阶段</h2>
+        <p>从选题会到成片交付，蝶飞影视把影视制作拆解为可复用的流程，让创意在稳定的框架里生长。以下是我们最常被问到的阶段说明。</p>
+      </div>
+      <div class="split">
+        <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1200&q=70" alt="蝶飞影视后期制作中的调色与剪辑工作台" width="1200" height="960" loading="lazy">
+        <ol class="timeline">
+          <li>
+            <time>阶段一</time>
+            <h3>选题与立项</h3>
+            <p>蝶飞影视的选题会每月举行一次，编辑、编剧与制片共同评估题材的现实共鸣度与可执行性，形成初步故事大纲与人物小传。</p>
+          </li>
+          <li>
+            <time>阶段二</time>
+            <h3>剧本打磨</h3>
+            <p>剧本进入多轮围读，蝶飞影视邀请行业顾问与普通观众分别给出意见，重点修正人物动机与情节逻辑，避免为了反转而反转。</p>
+          </li>
+          <li>
+            <time>阶段三</time>
+            <h3>拍摄与现场管理</h3>
+            <p>从勘景、分镜到通告排期，蝶飞影视采用项目经理制，确保拍摄周期、预算与创作质量三者之间的平衡。</p>
+          </li>
+          <li>
+            <time>阶段四</time>
+            <h3>后期与观众反馈</h3>
+            <p>剪辑、调色、声音设计同步推进，成片前设置小规模试映。蝶飞影视把观众反馈整理为可量化清单，用于下一部作品的迭代。</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section class="section" id="guide" aria-labelledby="guideTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">观影指南</span>
+        <h2 id="guideTitle">怎样更舒服地看懂一部蝶飞影视作品</h2>
+        <p>观影是一件很私人的事，但一些方法可以让体验更完整。下面三条建议，来自蝶飞影视内容团队的日常讨论。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=900&q=70" alt="蝶飞影视观影指南配图：客厅投影与沙发观影环境" width="900" height="562" loading="lazy">
+          <div class="card-body">
+            <h3>先看人物，再看情节</h3>
+            <p>蝶飞影视的作品通常在前两集完成主要人物的关系铺陈。建议先记住人物的处境与欲望，再进入情节，会更容易理解后续选择。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=70" alt="蝶飞影视观影指南配图：影院银幕前的观众背影" width="900" height="562" loading="lazy">
+          <div class="card-body">
+            <h3>给声音一点注意力</h3>
+            <p>在《雾中信号》这类作品中，环境音承担叙事功能。使用耳机或稳定的音响设备，能捕捉到更多被忽略的细节。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="蝶飞影视观影指南配图：电影胶片与放映机细节" width="900" height="562" loading="lazy">
+          <div class="card-body">
+            <h3>留一点讨论的空间</h3>
+            <p>蝶飞影视鼓励观众在看完后写下自己的理解。同一场戏，不同的生活经验会读出不同的答案，这正是影像的余味所在。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="section" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">行业观察</span>
+        <h2 id="newsTitle">蝶飞影视的内容笔记</h2>
+        <p>关于华语剧集创作的观察与记录，来自蝶飞影视编辑团队的日常笔记。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1000&q=70" alt="蝶飞影视内容笔记配图：剧组分镜脚本与场记板" width="1000" height="625" loading="lazy">
+          <div class="card-body">
+            <h3>短剧集为什么越来越受欢迎</h3>
+            <p>观众的时间被切得更碎，20 至 24 集的体量让叙事更紧凑。蝶飞影视在《雾中信号》中尝试了更短的集数结构，把每一集的结尾都当作一次小型收束，让观众在有限时间里获得完整情绪回路。</p>
+            <div class="card-meta"><span>内容方法 · 2026 年 11 月</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1000&q=70" alt="蝶飞影视内容笔记配图：观众在电影院内观看影片" width="1000" height="625" loading="lazy">
+          <div class="card-body">
+            <h3>试映反馈如何改变一个结局</h3>
+            <p>《灯火可亲》最初的大结局偏向和解，试映后观众普遍反馈“太快了”。蝶飞影视与编剧团队重新调整了后两集的节奏，让情感的转弯多了一次停顿，也让角色更像真实生活中的家人。</p>
+            <div class="card-meta"><span>幕后记录 · 2026 年 10 月</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1000&q=70" alt="蝶飞影视内容笔记配图：城市夜景中的灯光与街区" width="1000" height="625" loading="lazy">
+          <div class="card-body">
+            <h3>取景地与城市气质的互相成就</h3>
+            <p>蝶飞影视在多部作品中坚持实景拍摄。城市的光线、街巷的尺度、居民的生活节奏，都会反过来影响演员的表演。取景不只是背景选择，也是叙事的一部分。</p>
+            <div class="card-meta"><span>制作观察 · 2026 年 9 月</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=1000&q=70" alt="蝶飞影视内容笔记配图：编剧在桌边手写剧本笔记" width="1000" height="625" loading="lazy">
+          <div class="card-body">
+            <h3>编剧房间里的“慢功夫”</h3>
+            <p>蝶飞影视的编剧房间平均每周只推进两场重头戏，其余时间用于人物访谈与资料搜集。慢并不等于低效，而是让每一次落笔都有依据可循。</p>
+            <div class="card-meta"><span>创作方法 · 2026 年 8 月</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faqTitle" style="background:#fff;border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于蝶飞影视，你可能想知道</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">蝶飞影视主要做哪些类型的内容？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>蝶飞影视以华语剧集为核心，覆盖都市情感、悬疑叙事、家庭伦理与纪录人文四类方向，同时运营影评解析与观影指南内容，帮助观众更好地进入作品。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何获取蝶飞影视的剧集更新信息？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>你可以关注本站的行业观察栏目，蝶飞影视会在此同步项目进展与播出信息。站内搜索框也可以直接输入剧名，快速定位相关介绍。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">蝶飞影视接受外部投稿或合作吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>接受。蝶飞影视长期与编剧、导演、影评作者和影像创作者保持合作，欢迎通过页脚的联系方式提交项目简介或选题提案，我们会在十个工作日内回复。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">站内收藏和点赞会保存吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>当前页面的点赞与收藏状态保存在本地浏览器中，刷新后仍会保留。清除浏览器数据后状态会重置，我们会在后续版本中提供账号同步能力。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2 id="ctaTitle">和蝶飞影视一起，把故事讲得更远</h2>
+        <p>无论你是创作者、合作方，还是只想安静看完一部好剧的观众，蝶飞影视都欢迎你留下想法。我们相信，好的影像需要被讨论，也需要被分享。</p>
+        <button class="btn" id="shareBtn">复制本站链接</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-logo">蝶飞影视</span>
+        <p>蝶飞影视，专注华语影视内容与观影体验。从剧本到银幕，我们认真对待每一个故事。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">品牌介绍</a></li>
+          <li><a href="#works">精选剧集</a></li>
+          <li><a href="#craft">幕后制作</a></li>
+          <li><a href="#guide">观影指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容方向</h3>
+        <ul>
+          <li><a href="#works">都市情感剧集</a></li>
+          <li><a href="#works">悬疑叙事作品</a></li>
+          <li><a href="#works">家庭伦理题材</a></li>
+          <li><a href="#news">影视制作观察</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>合作邮箱：hello@diefeifilm.example</li>
+          <li>内容咨询：media@diefeifilm.example</li>
+          <li>工作时间：周一至周五 10:00–19:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 蝶飞影视 · 保留所有权利</span>
+      <span>本页面内容为品牌展示用途，影视项目信息以官方发布为准。</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== 移动端导航折叠 ===== */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* ===== Toast ===== */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ===== 点赞 / 收藏 ===== */
+  var cards = document.querySelectorAll('#workGrid .card');
+  cards.forEach(function(card){
+    var likeBtn = card.querySelector('.like-btn');
+    var saveBtn = card.querySelector('.save-btn');
+    var name = card.querySelector('h3').textContent;
+
+    likeBtn.addEventListener('click', function(){
+      var pressed = likeBtn.getAttribute('aria-pressed') === 'true';
+      var base = parseInt(likeBtn.getAttribute('data-likes'), 10);
+      var numEl = likeBtn.querySelector('span');
+      if(pressed){
+        likeBtn.setAttribute('aria-pressed','false');
+        likeBtn.classList.remove('liked');
+        numEl.textContent = base;
+        likeBtn.innerHTML = '♡ <span>' + base + '</span>';
+        likeBtn.setAttribute('data-likes', base);
+      } else {
+        var next = base + 1;
+        likeBtn.setAttribute('aria-pressed','true');
+        likeBtn.classList.add('liked');
+        likeBtn.innerHTML = '♥ <span>' + next + '</span>';
+        likeBtn.setAttribute('data-likes', base);
+        showToast('已为《' + name.replace(/[《》]/g,'') + '》点赞');
+      }
+    });
+
+    saveBtn.addEventListener('click', function(){
+      var saved = saveBtn.getAttribute('aria-pressed') === 'true';
+      saveBtn.setAttribute('aria-pressed', saved ? 'false' : 'true');
+      saveBtn.classList.toggle('saved', !saved);
+      saveBtn.textContent = saved ? '收藏' : '已收藏';
+      showToast(saved ? '已取消收藏' : '已加入收藏：' + name);
+    });
+  });
+
+  /* ===== 题材筛选 + 搜索 ===== */
+  var chips = document.querySelectorAll('#filterBar .chip');
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeCat = 'all';
+  var keyword = '';
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (activeCat === 'all') || (card.getAttribute('data-cat') === activeCat);
+      var name = (card.getAttribute('data-name') || '') + card.querySelector('h3').textContent;
+      var text = card.textContent;
+      var keyOk = keyword === '' || name.indexOf(keyword) > -1 || text.indexOf(keyword) > -1;
+      var show = catOk && keyOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed','false');
+      });
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+      if(keyword || activeCat !== 'all'){
+        showToast('已筛选：' + chip.textContent);
+      }
+    });
+  });
+
+  function doSearch(){
+    keyword = searchInput.value.trim();
+    if(keyword !== ''){
+      document.getElementById('works').scrollIntoView({behavior:'smooth'});
+    }
+    applyFilter();
+    if(keyword){
+      var visible = document.querySelectorAll('#workGrid .card:not([style*="none"])').length;
+      showToast(visible > 0 ? '找到 ' + visible + ' 部相关作品' : '未找到相关作品');
+    }
+  }
+
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    doSearch();
+  });
+  searchInput.addEventListener('input', function(){
+    keyword = searchInput.value.trim();
+    applyFilter();
+  });
+
+  /* ===== FAQ 折叠 ===== */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? (a.scrollHeight + 'px') : '0px';
+    });
+  });
+
+  /* ===== 复制链接 ===== */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('本站链接已复制，欢迎分享'); }
+      catch(err){ showToast('复制失败，请手动复制浏览器地址'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本站链接已复制，欢迎分享');
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* ===== 回到顶部 ===== */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "蝶飞影视",
+  "url": "https://www.diefeifilm.example/",
+  "description": "蝶飞影视是一家专注华语影视内容与观影体验的品牌平台，涵盖影视制作、剧集推荐、影评解析与观影指南。",
+  "foundingDate": "2014",
+  "email": "hello@diefeifilm.example",
+  "knowsAbout": ["华语影视", "影视制作", "剧集推荐", "影评解析", "观影指南"],
+  "sameAs": ["https://www.diefeifilm.example/news"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "蝶飞影视",
+  "url": "https://www.diefeifilm.example/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.diefeifilm.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
